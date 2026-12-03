@@ -1,0 +1,9 @@
+event_id,settlement_id,batch_id,currency,net_minor,settled_on,revision,memo
+bank-refund-1,SET-001,BATCH-REFUND,USD,7700,2026-12-01,1,Synthetic payout after partial refund
+bank-bulk-1,SET-002A,BATCH-BULK,USD,12000,2026-12-01,1,Synthetic split payout first part
+bank-bulk-2,SET-002B,BATCH-BULK,USD,12250,2026-12-01,1,Synthetic split payout second part
+bank-fee-1,SET-003,BATCH-FEE,USD,9600,2026-12-01,1,Synthetic unexplained one dollar variance
+bank-no-ref-1,SET-004,,USD,7760,2026-12-01,1,Synthetic receipt missing payout reference
+bank-currency-1,SET-005,BATCH-CURRENCY,USD,9700,2026-12-01,1,Synthetic currency mismatch
+bank-duplicate-1,SET-006,BATCH-DUPLICATE,USD,19400,2026-12-01,1,Synthetic duplicate charge case
+bank-movement-1,SET-007,BATCH-MOVEMENT,USD,4850,2026-12-01,1,Synthetic internal versus processor principal mismatch

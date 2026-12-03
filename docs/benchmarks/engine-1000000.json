@@ -1,0 +1,19 @@
+{
+  "scope" : "in-memory normalized settlement engine only; not ingestion, Kafka, database, HTTP, audit, or end-to-end latency",
+  "synthetic" : true,
+  "payment_count" : 1000000,
+  "input_records" : 2210000,
+  "matched_batches" : 10000,
+  "refund_fraction" : "one partial refund per ten charges",
+  "run_ms" : [ 9708.7264, 7801.9919, 7987.3132 ],
+  "median_ms" : 7987.3132,
+  "payments_per_second_at_median" : 125198.54611435546,
+  "zero_variance_assertion_passed" : true,
+  "warmup_payments" : 5000,
+  "java" : "17.0.2",
+  "os" : "Windows 11 amd64",
+  "available_processors" : 8,
+  "max_heap_bytes" : 4240441344,
+  "measured_at" : "2026-12-02T20:57:11.704998400Z",
+  "p99_latency_claimed" : false
+}

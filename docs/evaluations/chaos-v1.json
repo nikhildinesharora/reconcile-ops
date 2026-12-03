@@ -1,0 +1,231 @@
+{
+  "generator_version" : "chaos-v1",
+  "scope" : "Synthetic recipe-labeled normalizer and engine correctness corpus. Not HTTP, SQL durability, latency, or production accuracy.",
+  "policy_clock" : "2026-12-02",
+  "seed_count" : 12,
+  "batch_cases" : 1248,
+  "correct_statuses" : 1248,
+  "false_automatic_matches" : 0,
+  "missed_valid_matches" : 0,
+  "correctly_matched" : 384,
+  "correctly_open" : 864,
+  "actual_rejected_events" : 96,
+  "profiles" : [ "EXACT", "PARTIAL_REFUND", "DUPLICATE_DELIVERY", "OUT_OF_ORDER", "MISSING_PROCESSOR", "MISSING_LEDGER", "NET_VARIANCE", "DUPLICATE_CHARGE", "CURRENCY_MISMATCH", "EARLY_SETTLEMENT", "WAITING_BANK", "INVALID_AMOUNT", "PRINCIPAL_MISMATCH" ],
+  "runs" : [ {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "0"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "1"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "7"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "42"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "73"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "99"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "2026"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "12345"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "99999"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "-1"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "-9223372036854775808"
+  }, {
+    "duplicate_deliveries" : 8,
+    "score" : {
+      "expectedBatches" : 104,
+      "observedBatches" : 104,
+      "correctStatuses" : 104,
+      "missingBatches" : 0,
+      "unexpectedBatches" : 0,
+      "falseAutomaticMatches" : 0,
+      "missedValidMatches" : 0,
+      "correctlyMatched" : 32,
+      "correctlyOpen" : 72,
+      "expectedRejectedEvents" : 8,
+      "actualRejectedEvents" : 8,
+      "failures" : [ ]
+    },
+    "deliveries" : 336,
+    "seed" : "9223372036854775807"
+  } ]
+}

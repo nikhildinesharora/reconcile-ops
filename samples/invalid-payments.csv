@@ -1,0 +1,3 @@
+payment_id,customer_id,invoice_number,amount,currency,paid_date
+PAY-TEST-1,C-101,INV-1041,2.999,USD,2026-12-02
+PAY-TEST-2,C-102,INV-1042,-400.00,USD,2026-12-02
