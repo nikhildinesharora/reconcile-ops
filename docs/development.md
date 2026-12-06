@@ -69,11 +69,31 @@ evaluation tests, 27 stream integration tests, and 37 invoice integration tests)
 The opt-in scale benchmark was intentionally skipped in this run. No frontend
 code changed, and PostgreSQL/GitHub Actions were not executed locally.
 
+## Process-recovery verification, December 6, 2026
+
+Added the opt-in `recovery` Maven profile, two packaged-JVM HTTP restart tests,
+ten configuration/database-safety checks, and a dedicated H2/PostgreSQL CI matrix.
+The profile writes to `backend/target/recovery-build/`; normal development
+artifacts, the existing local workspace, and running servers are not reused.
+
+The initial local file-H2 checks reproduced acknowledged data loss: three of six
+pending events remained after force-kill, and two processed events reverted to
+pending in the second case. Added `WRITE_DELAY=0` to the default local datasource.
+The unchanged process-recovery assertions then passed, along with 82 ordinary
+backend checks (the scale benchmark remains separately skipped).
+
+The tested boundaries are completed HTTP acknowledgements before draining and
+completed drain transactions. The checks preserve event identities, raw payloads,
+attempts, rejection reasons, audit history, and exact balances through a new JVM.
+They do not cover database crashes, power loss, or controlled mid-transaction
+interruption. See [the recovery procedure](process-recovery.md) and the actual CI
+run for database-specific evidence.
+
 ## Next, driven by feedback
 
 1. Conduct one synthetic workflow review with an accountant or operator.
 2. Pick the most common missing case and add failing tests before implementing it.
-3. Run the same integration suite against PostgreSQL and test backup/restore.
+3. Keep PostgreSQL parity/recovery checks passing and add isolated backup/restore verification.
 4. Before any hosted or real-data use: authentication, authorization, organization
    boundaries, secrets handling, encrypted transport, retention/deletion policy,
    least-privilege database access, and independent security review.

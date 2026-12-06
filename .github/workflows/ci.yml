@@ -60,3 +60,48 @@ jobs:
           name: chaos-correctness-${{ matrix.database }}
           path: backend/target/chaos/correctness.json
           if-no-files-found: ignore
+  process-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [h2, postgres]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: reconcile_recovery_test
+          POSTGRES_USER: reconcile
+          POSTGRES_PASSWORD: ci-only-not-a-production-secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U reconcile -d reconcile_recovery_test"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Force-kill and restart with isolated file H2
+        if: matrix.database == 'h2'
+        run: mvn -B -ntp -f backend/pom.xml -Precovery verify
+      - name: Force-kill and restart with isolated PostgreSQL schemas
+        if: matrix.database == 'postgres'
+        env:
+          RECOVERY_DB_URL: jdbc:postgresql://127.0.0.1:5432/reconcile_recovery_test
+          RECOVERY_DB_USER: reconcile
+          RECOVERY_DB_PASSWORD: ci-only-not-a-production-secret
+        run: mvn -B -ntp -f backend/pom.xml -Precovery verify
+      - name: Preserve recovery evidence and child-process logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: process-recovery-${{ matrix.database }}
+          path: |
+            backend/target/recovery-build/recovery/
+            backend/target/recovery-build/failsafe-reports/
+          if-no-files-found: error

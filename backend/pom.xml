@@ -26,4 +26,28 @@
     </resources>
     <plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>recovery</id>
+      <build>
+        <directory>${project.basedir}/target/recovery-build</directory>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <configuration>
+              <failIfNoTests>true</failIfNoTests>
+              <systemPropertyVariables>
+                <recovery.jar>${project.build.directory}/${project.build.finalName}.jar</recovery.jar>
+                <recovery.output>${project.build.directory}/recovery</recovery.output>
+              </systemPropertyVariables>
+            </configuration>
+            <executions>
+              <execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

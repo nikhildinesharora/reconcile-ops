@@ -17,8 +17,9 @@ deployment, measured time savings, or connected LLM is claimed.
 
 - A Java 17 / Spring Boot backend and React / TypeScript review workbench.
 - A persistent event inbox, replay-conflict detection, validation, and explicit review evidence.
-- Local H2 verification: **72 backend tests passed** on December 3, 2026; the
-  opt-in scale benchmark is skipped in ordinary verification.
+- Local H2 verification: **82 ordinary backend checks and two process-restart
+  scenarios passed** on December 6, 2026; the opt-in scale benchmark is skipped
+  in ordinary verification. [Recovery scope and reproduction](docs/process-recovery.md).
 - A seeded synthetic correctness report and a separately scoped engine benchmark.
 - Docker / PostgreSQL and GitHub Actions configuration. Check the linked CI run
   for hosted database-test results; local H2 success alone does not establish parity.
@@ -119,6 +120,22 @@ Run `scripts/check_settlements.py` for the settlement lab's browser checks.
 
 CI is configured for both H2 and PostgreSQL. Local H2 success is not evidence
 that the PostgreSQL job or Docker build has run; verify those separately.
+
+## Process-restart verification
+
+The opt-in recovery profile builds an isolated JAR, starts it over HTTP, forcibly
+terminates it after acknowledged ingestion or committed processing, then checks
+the same database from a new process. Exact replay must not change balances,
+event attempts, or audit history; conflicting replay must preserve the original.
+
+```sh
+mvn -B -ntp -f backend/pom.xml -Precovery -Ddebug=false verify
+```
+
+This check exposed delayed local H2 writes; the default file-H2 URL now uses
+`WRITE_DELAY=0`. Tests use temporary workspaces, and the PostgreSQL variant
+requires a dedicated loopback test database and generated schemas. It is not a
+power-loss or database-crash test. See [reproduction, findings, and scope](docs/process-recovery.md).
 
 ## Seeded fault evaluation
 
